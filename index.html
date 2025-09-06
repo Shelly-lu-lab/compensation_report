@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2025年WTW薪酬趋势交互式洞察报告</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Calm Neutrals with Professional Purple Accent -->
+    <!-- Application Structure Plan: A single-page application with a top navigation bar (Executive Summary, Compensation, Talent, AI in HR, Skills). This non-linear, thematic structure allows the HRVP to directly access areas of interest. The default view is the Executive Summary for a quick, high-level overview. Interactive charts and diagrams within each section facilitate data exploration, making the dense report content more digestible and engaging than a linear document. -->
+    <!-- Visualization & Content Choices: Key stats are presented as high-impact cards. Quantitative data (salary trends, hiring stats) uses interactive Chart.js bar and line charts for clear comparison and trend analysis. Qualitative frameworks and diagrams (Career Ecosystem) are recreated with structured HTML/CSS (flexbox/grid) for scalability and to avoid static images. This approach ensures all content is dynamic, responsive, and adheres to the no-SVG constraint, providing a cohesive and interactive user experience. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            background-color: #f8fafc; /* Tailwind gray-50 */
+        }
+        .nav-btn {
+            transition: all 0.3s ease;
+            border-bottom: 2px solid transparent;
+        }
+        .nav-btn.active, .nav-btn:hover {
+            border-bottom-color: #4f46e5; /* Tailwind indigo-600 */
+            color: #1e3a8a; /* Tailwind blue-800 */
+        }
+        .content-section {
+            display: none;
+        }
+        .content-section.active {
+            display: block;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 45vh;
+        }
+        .stat-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+        }
+        .diagram-box {
+            border: 1px solid #e5e7eb;
+            background-color: #ffffff;
+            border-radius: 0.5rem;
+            padding: 1rem;
+        }
+        .modal {
+            display: none; /* Hidden by default */
+            position: fixed; /* Stay in place */
+            z-index: 100; /* Sit on top */
+            left: 0;
+            top: 0;
+            width: 100%; /* Full width */
+            height: 100%; /* Full height */
+            overflow: auto; /* Enable scroll if needed */
+            background-color: rgba(0,0,0,0.4); /* Black w/ opacity */
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-content {
+            background-color: #fefefe;
+            margin: auto;
+            padding: 20px;
+            border: 1px solid #888;
+            width: 80%;
+            max-width: 600px;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            position: relative;
+        }
+        .close-button {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+        }
+        .close-button:hover,
+        .close-button:focus {
+            color: black;
+            text-decoration: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <div class="container mx-auto p-4 md:p-8">
+        <header class="text-center mb-8">
+            <h1 class="text-3xl md:text-4xl font-bold text-gray-900">2025年WTW薪酬趋势发布会</h1>
+            <p class="text-lg text-gray-600 mt-2">交互式洞察报告</p>
+        </header>
+
+        <nav class="bg-white rounded-lg shadow-sm p-2 mb-8 sticky top-2 z-10">
+            <ul class="flex flex-wrap justify-center items-center gap-4 md:gap-8">
+                <li><button class="nav-btn active font-semibold py-2 px-3" data-target="summary">核心摘要</button></li>
+                <li><button class="nav-btn font-semibold py-2 px-3" data-target="compensation">薪酬趋势</button></li>
+                <li><button class="nav-btn font-semibold py-2 px-3" data-target="talent">人才洞察</button></li>
+                <li><button class="nav-btn font-semibold py-2 px-3" data-target="ai-hr">AI赋能HR</button></li>
+                <li><button class="nav-btn font-semibold py-2 px-3" data-target="skills">技能转型</button></li>
+            </ul>
+        </nav>
+
+        <main>
+            <!-- 核心摘要 Section -->
+            <section id="summary" class="content-section active">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="stat-card bg-white p-6 rounded-lg shadow">
+                        <h3 class="text-lg font-semibold text-gray-500">2025年游戏行业调薪率</h3>
+                        <p class="text-4xl font-bold text-indigo-600 mt-2">4.8%</p>
+                        <p class="text-sm text-gray-500 mt-2">预计2026年回升至5.0%，行业趋势保持谨慎乐观。</p>
+                    </div>
+                    <div class="stat-card bg-white p-6 rounded-lg shadow">
+                        <h3 class="text-lg font-semibold text-gray-500">AI人才竞争</h3>
+                        <p class="text-4xl font-bold text-indigo-600 mt-2">+17%</p>
+                        <p class="text-sm text-gray-500 mt-2">AI/算法人才规模年增长率，互联网行业新员工溢价达19%。</p>
+                    </div>
+                    <div class="stat-card bg-white p-6 rounded-lg shadow">
+                        <h3 class="text-lg font-semibold text-gray-500">招聘策略</h3>
+                        <p class="text-4xl font-bold text-indigo-600 mt-2">~70%</p>
+                        <p class="text-sm text-gray-500 mt-2">高科技公司计划维持现有招聘规模，整体态度趋于保守。</p>
+                    </div>
+                    <div class="stat-card bg-white p-6 rounded-lg shadow">
+                        <h3 class="text-lg font-semibold text-gray-500">HR的AI应用</h3>
+                        <p class="text-4xl font-bold text-indigo-600 mt-2">64%</p>
+                        <p class="text-sm text-gray-500 mt-2">的公司已在“人才招聘与甄选”中应用AI，效率提升是关键。</p>
+                    </div>
+                    <div class="stat-card bg-white p-6 rounded-lg shadow">
+                        <h3 class="text-lg font-semibold text-gray-500">技能驱动转型</h3>
+                        <p class="text-4xl font-bold text-indigo-600 mt-2">x2.0</p>
+                        <p class="text-sm text-gray-500 mt-2">有效利用技能的组织，员工生产力可提升至2倍。</p>
+                    </div>
+                     <div class="stat-card bg-white p-6 rounded-lg shadow">
+                        <h3 class="text-lg font-semibold text-gray-500">人才留用关键</h3>
+                        <p class="text-4xl font-bold text-indigo-600 mt-2">41%</p>
+                        <p class="text-sm text-gray-500 mt-2">的公司选择“提高基础薪酬”作为留用数字人才的首要策略。</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 薪酬趋势 Section -->
+            <section id="compensation" class="content-section">
+                 <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <div class="bg-white p-6 rounded-lg shadow">
+                        <h3 class="text-xl font-bold text-center mb-4">高科技子行业调薪率趋势 (2023-2026P)</h3>
+                        <div class="chart-container"><canvas id="subIndustrySalaryChart"></canvas></div>
+                        <p class="text-sm text-gray-600 mt-4 text-center">2025年各子行业调薪率普遍下降，但对2026年市场持谨慎乐观态度，预计有所回升。</p>
+                        <button id="getCompensationInsight" class="mt-4 w-full bg-indigo-600 text-white py-2 px-4 rounded-md hover:bg-indigo-700 transition-colors duration-300">获取趋势洞察 ✨</button>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow">
+                        <h3 class="text-xl font-bold text-center mb-4">绩效与调薪资源分配 (2025)</h3>
+                        <div class="chart-container"><canvas id="performanceRewardChart"></canvas></div>
+                        <p class="text-sm text-gray-600 mt-4 text-center">超过一半的调薪资源被分配给了占总人数不足四成的高于平均绩效的员工，体现了精细化激励导向。</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 人才洞察 Section -->
+            <section id="talent" class="content-section">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <div class="bg-white p-6 rounded-lg shadow">
+                        <h3 class="text-xl font-bold text-center mb-4">高科技行业招聘计划趋势 (2024 vs 2025)</h3>
+                        <div class="chart-container"><canvas id="hiringPlanChart"></canvas></div>
+                        <p class="text-sm text-gray-600 mt-4 text-center">计划增加招聘的公司比例略有下降，而维持现状的比例从64%上升至69.2%，显示出招聘策略趋于保守。</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow">
+                        <h3 class="text-xl font-bold text-center mb-4">2024年人工智能人才行业分布</h3>
+                        <div class="chart-container"><canvas id="aiTalentDistributionChart"></canvas></div>
+                        <p class="text-sm text-gray-600 mt-4 text-center">互联网仍是AI人才主要聚集地，但其占比较2023年下降10%，人才正向金融、半导体等行业流动。</p>
+                    </div>
+                     <div class="bg-white p-6 rounded-lg shadow">
+                        <h3 class="text-xl font-bold text-center mb-4">数字化人才留用策略 (APAC)</h3>
+                         <div class="chart-container"><canvas id="retentionStrategiesChart"></canvas></div>
+                        <p class="text-sm text-gray-600 mt-4 text-center">提高基础薪酬和提供学习发展机会是留住数字人才最核心的手段。</p>
+                        <button id="getRetentionSuggestion" class="mt-4 w-full bg-indigo-600 text-white py-2 px-4 rounded-md hover:bg-indigo-700 transition-colors duration-300">获取留用建议 ✨</button>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow">
+                        <h3 class="text-xl font-bold text-center mb-4">算法与AI应用岗位薪酬水平 (vs. IT开发)</h3>
+                        <div class="chart-container"><canvas id="aiSalaryPremiumChart"></canvas></div>
+                        <p class="text-sm text-gray-600 mt-4 text-center">AI应用和算法工程岗位薪酬水平显著领先，年度总薪酬最高可达IT开发岗位的160%。</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- AI赋能HR Section -->
+            <section id="ai-hr" class="content-section">
+                 <div class="bg-white p-6 rounded-lg shadow">
+                    <h3 class="text-2xl font-bold text-center mb-6">AI驱动的HR转型路径</h3>
+                    <div class="relative w-full overflow-x-auto">
+                        <div class="flex items-center space-x-2 md:space-x-4 text-xs md:text-sm">
+                            <div class="text-center p-3 rounded-lg bg-indigo-100 flex-1"><strong>自动化任务</strong><p class="text-gray-600 mt-1">释放HR精力</p></div>
+                            <div class="text-3xl text-indigo-300 font-light">&rarr;</div>
+                            <div class="text-center p-3 rounded-lg bg-indigo-200 flex-1"><strong>AI驱动分析</strong><p class="text-gray-600 mt-1">识别技能差距</p></div>
+                             <div class="text-3xl text-indigo-300 font-light">&rarr;</div>
+                            <div class="text-center p-3 rounded-lg bg-indigo-300 flex-1"><strong>个性化路径</strong><p class="text-gray-600 mt-1">增强员工敬业度</p></div>
+                             <div class="text-3xl text-indigo-300 font-light">&rarr;</div>
+                            <div class="text-center p-3 rounded-lg bg-indigo-400 text-white flex-1"><strong>AI赋能框架</strong><p class="mt-1">支持公平机会</p></div>
+                            <div class="text-3xl text-indigo-300 font-light">&rarr;</div>
+                            <div class="text-center p-3 rounded-lg bg-indigo-600 text-white flex-1"><strong>战略转型</strong><p class="mt-1">成为业务伙伴</p></div>
+                        </div>
+                    </div>
+                    <p class="text-center text-gray-600 mt-6">AI正推动HR从事务性工作向战略性业务伙伴演进。</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mt-8">
+                    <div class="bg-white p-6 rounded-lg shadow">
+                        <h3 class="text-xl font-bold text-center mb-4">HR项目中AI工具的集成度</h3>
+                        <div class="chart-container" style="height:300px; max-height:40vh;"><canvas id="aiIntegrationChart"></canvas></div>
+                        <p class="text-sm text-gray-600 mt-4 text-center">人才招聘与甄选是AI应用最成熟的领域，其次是学习与发展。</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow">
+                        <h3 class="text-xl font-bold text-center mb-4">WTW AI解决方案示例</h3>
+                        <div class="space-y-4">
+                            <div class="diagram-box">
+                                <h4 class="font-bold text-indigo-700">自动化岗位分级 (AJL)</h4>
+                                <p class="text-sm text-gray-600">利用AI快速、客观地完成岗位评估，上传职位描述即可自动推荐职级，大幅提升效率并减少偏见。</p>
+                            </div>
+                            <div class="diagram-box">
+                                <h4 class="font-bold text-indigo-700">技能扫描 (Skill Scans)</h4>
+                                <p class="text-sm text-gray-600">通过分析内外部数据，识别组织现有的和缺失的技能，帮助企业主动规划人才发展和招聘策略。</p>
+                            </div>
+                             <div class="diagram-box">
+                                <h4 class="font-bold text-indigo-700">数智引擎 (Premium Solution)</h4>
+                                <p class="text-sm text-gray-600">一站式薪酬管理平台，结合数据、平台与顾问服务，将传统需要一个月的薪酬项目缩短至三天。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 技能转型 Section -->
+            <section id="skills" class="content-section">
+                <div class="bg-white p-6 rounded-lg shadow mb-8">
+                    <h3 class="text-2xl font-bold text-center mb-2">核心发现：岗位不会消失，而是由技能驱动</h3>
+                    <p class="text-center text-gray-600 max-w-3xl mx-auto">组织转型的重点是平衡技能的“需求”（业务战略需要什么）与“供给”（员工具备什么）。岗位依然是基础，但技能是激活人才价值、实现敏捷配置的引擎。</p>
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                     <div class="bg-white p-6 rounded-lg shadow">
+                        <h3 class="text-xl font-bold text-center mb-4">技能驱动带来的业务成果提升</h3>
+                        <div class="chart-container"><canvas id="skillsOutcomesChart"></canvas></div>
+                        <p class="text-sm text-gray-600 mt-4 text-center">有效应用3-5个技能用例的组织，在员工生产力、关键人才保留率等方面均有显著提升。</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow">
+                        <h3 class="text-xl font-bold text-center mb-4">构建技能型组织的五个行动步骤</h3>
+                        <ol class="list-decimal list-inside space-y-4 text-gray-700">
+                            <li><strong class="font-bold text-indigo-700">制定技能战略：</strong>使技能战略与组织目标对齐，并优先选择1-2个能快速见效的用例。</li>
+                            <li><strong class="font-bold text-indigo-700">确保基础架构：</strong>建立能够有效追踪技能需求与供给的系统。</li>
+                            <li><strong class="font-bold text-indigo-700">建立技能分类：</strong>构建清晰的技能库，定义组织所需的各类技能。</li>
+                            <li><strong class="font-bold text-indigo-700">对齐薪酬体系：</strong>调整薪酬计划以解决技能稀缺问题，激励技能发展。</li>
+                            <li><strong class="font-bold text-bold text-indigo-700">利用技术优化：</strong>应用技术工具（如AI）来优化和赋能以上所有用例。</li>
+                        </ol>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal for LLM Responses -->
+    <div id="llmResponseModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <h2 id="modalTitle" class="text-xl font-bold mb-4"></h2>
+            <div id="modalContent" class="text-gray-700"></div>
+            <div id="loadingIndicator" class="text-center text-indigo-600 mt-4 hidden">
+                <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-indigo-600 mx-auto"></div>
+                <p>正在生成洞察...</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const navButtons = document.querySelectorAll('.nav-btn');
+            const contentSections = document.querySelectorAll('.content-section');
+            const getCompensationInsightBtn = document.getElementById('getCompensationInsight');
+            const getRetentionSuggestionBtn = document.getElementById('getRetentionSuggestion');
+            const llmResponseModal = document.getElementById('llmResponseModal');
+            const closeButton = document.querySelector('.close-button');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalContent = document.getElementById('modalContent');
+            const loadingIndicator = document.getElementById('loadingIndicator');
+
+            const navigateTo = (targetId) => {
+                navButtons.forEach(btn => {
+                    btn.classList.toggle('active', btn.dataset.target === targetId);
+                });
+                contentSections.forEach(section => {
+                    section.classList.toggle('active', section.id === targetId);
+                });
+            };
+
+            navButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const targetId = button.dataset.target;
+                    navigateTo(targetId);
+                });
+            });
+            
+            Chart.defaults.font.family = "'Noto Sans SC', sans-serif";
+
+            // Chart Data - (Existing data remains the same)
+            const chartData = {
+                subIndustrySalary: {
+                    labels: ['高科技', '半导体', '互联网', '软件', '硬件', '媒体与游戏'],
+                    datasets: [
+                        {
+                            label: '2024',
+                            data: [5.0, 5.8, 5.7, 5.3, 4.8, 5.2],
+                            backgroundColor: 'rgba(129, 140, 248, 0.7)', // indigo-400
+                            borderColor: 'rgba(129, 140, 248, 1)',
+                            borderWidth: 1
+                        },
+                        {
+                            label: '2025',
+                            data: [4.8, 5.6, 5.0, 5.0, 4.6, 4.5],
+                            backgroundColor: 'rgba(79, 70, 229, 0.7)', // indigo-600
+                            borderColor: 'rgba(79, 70, 229, 1)',
+                            borderWidth: 1
+                        },
+                        {
+                            label: '2026P',
+                            data: [5.0, 6.0, 5.8, 5.0, 5.0, 4.9],
+                            backgroundColor: 'rgba(165, 180, 252, 0.7)', // indigo-300
+                            borderColor: 'rgba(165, 180, 252, 1)',
+                            borderWidth: 1
+                        }
+                    ]
+                },
+                performanceReward: {
+                    labels: ['最高绩效', '高于平均水平', '平均绩效'],
+                    datasets: [
+                        {
+                            label: '员工分布 (%)',
+                            data: [12.8, 25.6, 55.2],
+                            backgroundColor: 'rgba(99, 102, 241, 0.7)', // indigo-500
+                        },
+                        {
+                            label: '调薪资源分配 (%)',
+                            data: [24.5, 28.9, 46.3],
+                            backgroundColor: 'rgba(199, 210, 254, 0.7)', // indigo-200
+                        }
+                    ]
+                },
+                hiringPlan: {
+                    labels: ['2024', '2025'],
+                    datasets: [
+                        {
+                            label: '增加',
+                            data: [20.2, 19.2],
+                            backgroundColor: 'rgba(79, 70, 229, 0.8)',
+                        },
+                        {
+                            label: '维持',
+                            data: [64.0, 69.2],
+                            backgroundColor: 'rgba(165, 180, 252, 0.8)',
+                        },
+                        {
+                            label: '减少',
+                            data: [15.7, 11.5],
+                            backgroundColor: 'rgba(224, 231, 255, 0.8)',
+                        }
+                    ]
+                },
+                aiTalentDistribution: {
+                    labels: ['互联网', '半导体', '科技金融', '硬件', '媒体与游戏', '能源', '其他'],
+                    datasets: [{
+                        label: 'AI人才行业分布 (%)',
+                        data: [45, 21, 10, 9, 6, 2, 7],
+                        backgroundColor: [
+                            '#4338ca', '#4f46e5', '#6366f1', '#818cf8', '#a5b4fc', '#c7d2fe', '#e0e7ff'
+                        ],
+                        hoverOffset: 4
+                    }]
+                },
+                retentionStrategies: {
+                    labels: ['提高基础薪酬', '学习与发展机会', '现金保留奖金', '差异化认可项目', '增强LTI', '专用人才项目'],
+                    datasets: [{
+                        label: '采用率 (%)',
+                        data: [41, 34, 28, 21, 19, 19],
+                        backgroundColor: 'rgba(79, 70, 229, 0.7)',
+                        borderColor: 'rgba(79, 70, 229, 1)',
+                        borderWidth: 1
+                    }]
+                },
+                aiSalaryPremium: {
+                    labels: ['前端开发', '后端开发', '系统架构', '云计算架构', '数据工程', 'AI应用', '算法工程'],
+                    datasets: [{
+                        label: '年度实际总薪酬 ATC (vs IT开发=100%)',
+                        data: [120, 128, 130, 132, 134, 159, 160],
+                        backgroundColor: [
+                            '#c7d2fe', '#a5b4fc', '#818cf8', '#6366f1', '#4f46e5', '#4338ca', '#312e81'
+                        ]
+                    }]
+                },
+                aiIntegration: {
+                     labels: ['人才招聘与甄选', '学习与发展', '绩效管理', '薪酬与福利', '人才评估与继任', '职业赋能'],
+                    datasets: [{
+                        label: '公司集成AI工具比例 (%)',
+                        data: [64, 54, 23, 16, 14, 13],
+                        backgroundColor: 'rgba(99, 102, 241, 0.7)',
+                        borderColor: 'rgba(99, 102, 241, 1)',
+                        borderWidth: 1
+                    }]
+                },
+                skillsOutcomes: {
+                    labels: ['整体财务绩效', '员工流失率', '关键人才保留', '员工生产力'],
+                    datasets: [
+                        {
+                            label: '无用例',
+                            data: [13, 36, 33, 30],
+                            backgroundColor: 'rgba(129, 140, 248, 0.7)',
+                        },
+                         {
+                            label: '1-2个有效用例',
+                            data: [18, 42, 42, 46],
+                            backgroundColor: 'rgba(99, 102, 241, 0.7)',
+                        },
+                         {
+                            label: '3-5个有效用例',
+                            data: [22, 50, 50, 59],
+                            backgroundColor: 'rgba(79, 70, 229, 0.7)',
+                        }
+                    ]
+                }
+            };
+
+            // Chart Initialization - (Existing chart initialization remains the same)
+            const initCharts = () => {
+                new Chart(document.getElementById('subIndustrySalaryChart'), {
+                    type: 'bar', data: chartData.subIndustrySalary, options: { responsive: true, maintainAspectRatio: false }
+                });
+                new Chart(document.getElementById('performanceRewardChart'), {
+                    type: 'bar', data: chartData.performanceReward, options: { responsive: true, maintainAspectRatio: false, scales: { x: { stacked: true }, y: { stacked: true } } }
+                });
+                new Chart(document.getElementById('hiringPlanChart'), {
+                    type: 'bar', data: chartData.hiringPlan, options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false, scales: { x: { stacked: true }, y: { stacked: true } } }
+                });
+                new Chart(document.getElementById('aiTalentDistributionChart'), {
+                    type: 'doughnut', data: chartData.aiTalentDistribution, options: { responsive: true, maintainAspectRatio: false }
+                });
+                new Chart(document.getElementById('retentionStrategiesChart'), {
+                    type: 'bar', data: chartData.retentionStrategies, options: { responsive: true, maintainAspectRatio: false }
+                });
+                new Chart(document.getElementById('aiSalaryPremiumChart'), {
+                    type: 'bar', data: chartData.aiSalaryPremium, options: { responsive: true, maintainAspectRatio: false }
+                });
+                 new Chart(document.getElementById('aiIntegrationChart'), {
+                    type: 'bar', data: chartData.aiIntegration, options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false }
+                });
+                new Chart(document.getElementById('skillsOutcomesChart'), {
+                    type: 'bar', data: chartData.skillsOutcomes, options: { responsive: true, maintainAspectRatio: false }
+                });
+            };
+            
+            initCharts();
+
+            // LLM Integration Functions
+            const callGeminiAPI = async (prompt) => {
+                loadingIndicator.classList.remove('hidden');
+                modalContent.innerHTML = '';
+                let chatHistory = [];
+                chatHistory.push({ role: "user", parts: [{ text: prompt }] });
+                const payload = { contents: chatHistory };
+                const apiKey = ""; // Leave as-is for Canvas to provide
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${apiKey}`;
+
+                try {
+                    const response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    const result = await response.json();
+                    if (result.candidates && result.candidates.length > 0 &&
+                        result.candidates[0].content && result.candidates[0].content.parts &&
+                        result.candidates[0].content.parts.length > 0) {
+                        return result.candidates[0].content.parts[0].text;
+                    } else {
+                        return '未能获取到有效回复。';
+                    }
+                } catch (error) {
+                    console.error('Gemini API 调用失败:', error);
+                    return '调用API时发生错误，请稍后再试。';
+                } finally {
+                    loadingIndicator.classList.add('hidden');
+                }
+            };
+
+            // Event Listeners for new buttons
+            getCompensationInsightBtn.addEventListener('click', async () => {
+                modalTitle.textContent = '薪酬趋势洞察';
+                llmResponseModal.style.display = 'flex';
+                const prompt = `根据2023-2026年高科技子行业（包括高科技、半导体、互联网、软件、硬件、媒体与游戏）的调薪率趋势数据：
+                - 2024年平均调薪率：高科技 5.0%, 半导体 5.8%, 互联网 5.7%, 软件 5.3%, 硬件 4.8%, 媒体与游戏 5.2%
+                - 2025年平均调薪率：高科技 4.8%, 半导体 5.6%, 互联网 5.0%, 软件 5.0%, 硬件 4.6%, 媒体与游戏 4.5%
+                - 2026年预测调薪率：高科技 5.0%, 半导体 6.0%, 互联网 5.8%, 软件 5.0%, 硬件 5.0%, 媒体与游戏 4.9%
+                总结这些行业未来薪酬变化的特点及其对HR策略的潜在影响，重点关注2025年和2026年的预期。`;
+                const insight = await callGeminiAPI(prompt);
+                modalContent.innerHTML = `<p>${insight.replace(/\n/g, '<br>')}</p>`;
+            });
+
+            getRetentionSuggestionBtn.addEventListener('click', async () => {
+                modalTitle.textContent = '人才留用策略建议';
+                llmResponseModal.style.display = 'flex';
+                const prompt = `根据以下数字化人才留用策略的采用率数据：
+                - 提高基础薪酬 (41%)
+                - 学习与发展机会 (34%)
+                - 现金保留奖金 (28%)
+                - 差异化认可项目 (21%)
+                - 增强LTI (19%)
+                - 专用人才项目 (19%)
+                请为一家游戏互联网公司提供3-4条最相关的、可操作的数字化人才留用建议。`;
+                const suggestion = await callGeminiAPI(prompt);
+                modalContent.innerHTML = `<p>${suggestion.replace(/\n/g, '<br>')}</p>`;
+            });
+
+            // Close modal functionality
+            closeButton.addEventListener('click', () => {
+                llmResponseModal.style.display = 'none';
+            });
+
+            window.addEventListener('click', (event) => {
+                if (event.target === llmResponseModal) {
+                    llmResponseModal.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
